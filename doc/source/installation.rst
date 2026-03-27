@@ -95,6 +95,24 @@
 
             一切就绪后，可以使用 ``janim examples`` 查看内置示例，进一步检验 JAnim 的安装情况
 
+    .. translatable-tab:: uv + 源码
+
+        如果你想对 janim 做贡献，可以考虑用源码安装，并通过 Fork、Cherry Pick、Pull Request 的方式将你的 feature 分支合并到主分支。这部分我们将基于虚拟环境来安装。
+
+        .. code-block:: bash
+
+            git clone git@github.com:<YOUR_NAME>/JAnim.git  # 你的 fork
+            cd JAnim
+            uv sync
+            uv sync --extra gui     # 其他可选 label: doc, test, bench，见 pyproject.toml 中的 [project.optional-dependencies] 选项
+            uv run janim --version  # 看到版本号说明安装完成
+
+        用这种方式安装后，文档中所有 ``janim`` 指令都要换成 ``uv run janim``，如果仍然要直接调用 ``janim``，则需要先 `激活虚拟环境 <https://docs.astral.sh/uv/pip/environments/#using-a-virtual-environment>`_，这是出于全局和本项目隔离的目的。
+
+        .. tip::
+
+            一切就绪后，可以使用 ``uv run janim examples`` 查看内置示例，进一步检验 JAnim 的安装情况
+
     .. translatable-tab:: Python + 全局
 
         Python 可以直接安装，而且多版本可以共存。访问 `Python 官网下载页 <https://www.python.org/downloads/>`_ 选择 3.12 或更高版本，下载安装。
